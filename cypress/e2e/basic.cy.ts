@@ -1,17 +1,19 @@
-describe('empty spec', () => {
+describe('Future Proof Living', () => {
   beforeEach(() => {
     cy.visit('/')
   })
 
-  it('displays the resources text', () => {
-    cy.get('h2')
-    .contains('This is a bare-bones Angular project that has everything you need to quickly deploy it to Netlify');
+  it('displays the main heading', () => {
+    cy.get('h1')
+    .contains('Future Proof Living');
   })
-  it('renders the image', () => {
-    cy.get('img')
-    .should('be.visible')
-    .and(($img) => {
-      expect($img[0].naturalWidth).to.be.greaterThan(0);
-    })
+  it('displays the tagline', () => {
+    cy.get('.tagline')
+    .contains('Find Your Fixer-Upper House and Guarantee the Upgrade');
+  })
+  it('has a link to enter the app', () => {
+    cy.get('a.bttn.primary')
+    .should('have.attr', 'href', 'https://futureproofliving.base44.app')
+    .and('be.visible');
   })
 })
